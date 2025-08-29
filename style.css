@@ -1,0 +1,65 @@
+// ---------------------
+// Part 1: Variables & Conditionals
+// ---------------------
+let userName = "Zakii";
+let isLoggedIn = true;
+
+if (isLoggedIn) {
+    console.log("Welcome back, " + userName + "!");
+} else {
+    console.log("Please log in to continue.");
+}
+
+// ---------------------
+// Part 2: Custom Functions
+// ---------------------
+function greetUser(name) {
+    document.getElementById("message").textContent = "Hello, " + name + "!";
+}
+
+function changeBackground() {
+    document.body.style.backgroundColor =
+        document.body.style.backgroundColor === "lightyellow" ? "#f4f4f4" : "lightyellow";
+}
+
+// ---------------------
+// Part 3: Loops
+// ---------------------
+function showNumbers() {
+    const numberList = document.getElementById("numberList");
+    numberList.innerHTML = ""; // Clear old numbers
+
+    // Example 1: For loop
+    for (let i = 1; i <= 5; i++) {
+        let li = document.createElement("li");
+        li.textContent = "Number: " + i;
+        numberList.appendChild(li);
+    }
+
+    // Example 2: While loop
+    let j = 6;
+    while (j <= 10) {
+        let li = document.createElement("li");
+        li.textContent = "Number: " + j;
+        numberList.appendChild(li);
+        j++;
+    }
+}
+
+// ---------------------
+// Part 4: DOM Interactions
+// ---------------------
+document.getElementById("greetBtn").addEventListener("click", function() {
+    greetUser(userName); // Changes message text
+});
+
+document.getElementById("loopBtn").addEventListener("click", function() {
+    showNumbers(); // Fills UL with numbers
+});
+
+document.getElementById("changeColorBtn").addEventListener("click", function() {
+    changeBackground(); // Changes background color
+});
+
+// Extra DOM interaction: change page title dynamically
+document.getElementById("title").textContent = "Interactive JavaScript Project";
